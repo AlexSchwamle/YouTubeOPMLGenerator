@@ -66,6 +66,6 @@ if __name__ == "__main__":
         outputFile.write('  </head>\n')
         outputFile.write('  <body>\n')
         for url, rssURL in allChannelUIDs:
-            outputFile.write(f'    <outline type="rss" name="{url}" xmlUrl="{rssURL}"/>\n')
+            outputFile.write(f'    <outline type="rss" text="{url}" xmlUrl="{rssURL}"/>\n')
         outputFile.write('  </body>\n')
         outputFile.write('</opml>\n') 
