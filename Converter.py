@@ -1,5 +1,7 @@
 import requests 
 import time 
+from os import path, makedirs 
+from glob import glob 
 from bs4 import BeautifulSoup 
 from tqdm import tqdm
 
@@ -15,11 +17,13 @@ def getChannelUID(channelURL):
     return resSoup.find("meta", itemprop="identifier").get("content")
 
 if __name__ == "__main__":
+    # Create `data` and `out` directories if they don't exist
+    makedirs("data", exist_ok=True)
+    makedirs("out", exist_ok=True)
+
     # iterate over every file in current dir to find *.html files and then select last modified 
-    import os
-    import glob
-    listOfFiles = glob.glob('*.html')
-    lastModifiedFile = max(listOfFiles, key=os.path.getctime)
+    listOfFiles = glob('data/*.html')
+    lastModifiedFile = max(listOfFiles, key=path.getctime)
     allChannelUIDs = [] 
     with open(lastModifiedFile, "r", encoding="utf-8") as youtubeSubsHTML:
         soup = BeautifulSoup(youtubeSubsHTML, "html.parser")
@@ -31,7 +35,7 @@ if __name__ == "__main__":
             allChannelUIDs.append(channelRSS)
     
     currentDate = time.strftime("%Y-%m-%d")
-    outputFilename = f"Youtube-Subscriptions-OPML-{currentDate}.opml"
+    outputFilename = f"out/Youtube-Subscriptions-OPML-{currentDate}.opml"
     with open(outputFilename, "w", encoding="utf-8") as outputFile:
         outputFile.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         outputFile.write('<opml version="2.0">\n')
